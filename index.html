@@ -527,6 +527,13 @@ textarea.inactive{display:none}
   .rules-list{order:2;flex:1 1 100%}
   #rulesApplyBtn{order:3;flex:1 1 100%;background:var(--panel);border-color:var(--line-strong);color:var(--ink)}}
 .tag-uses{font-size:.8rem;color:var(--muted);min-width:64px;text-align:right}
+.tag-prev-col{flex:0 0 150px;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.tag-prev-col .tag-badge{cursor:default;max-width:100%;overflow:hidden;white-space:nowrap}
+.tag-prev-col .tag-badge .tp-name{overflow:hidden;text-overflow:ellipsis}
+.tag-prev-col .tag-badge.tp-empty .tp-name{font-style:italic;opacity:.6}
+.tag-prev-col .tag-uses{min-width:0}
+@media(max-width:760px){.tag-prev-col{flex:1 1 calc(100% - 56px);flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  .tag-prev-col .tag-badge{max-width:calc(100% - 70px)}}
 .set-sec{border-top:1px solid var(--line);padding:16px 0}
 .set-sec:first-of-type{border-top:0}
 .set-sec h3{font-size:1rem;display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -1352,7 +1359,7 @@ button.ghost.icon.pin-btn.on{color:var(--pin-ink);background:var(--pin-bg)}
 </dialog>
 
 <!-- Gestor de etiquetas -->
-<dialog id="tagModal" class="narrow" style="max-width:640px" aria-labelledby="tagHeading">
+<dialog id="tagModal" class="narrow" style="max-width:720px" aria-labelledby="tagHeading">
   <div class="modal-header">
     <h2 id="tagHeading"><svg class="ic lg"><use href="#i-tag"/></svg>Etiquetas</h2>
     <button type="button" class="ghost icon" id="tagModalCloseBtn" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
@@ -5733,10 +5740,18 @@ function renderTagManager(){
     em.addEventListener('input',()=>{ const g=graphemes(em.value); if(g.length>2) em.value=g.slice(0,2).join(''); t.emoji=em.value; });
     const nm=el('input','tag-name'); nm.type='text'; nm.value=t.name; nm.placeholder='Nombre de la etiqueta'; nm.setAttribute('aria-label','Nombre');
     nm.addEventListener('input',()=>{ t.name=nm.value; });
-    const bg=el('input'); bg.type='color'; bg.value=t.bg; bg.title='Color de fondo'; bg.addEventListener('input',()=>{ t.bg=bg.value; });
-    const tx=el('input'); tx.type='color'; tx.value=t.text; tx.title='Color del texto'; tx.addEventListener('input',()=>{ t.text=tx.value; });
-    const u=el('span','tag-uses',uses[t.id]?pl(uses[t.id],'tarea','tareas'):'sin uso');
-    row.append(em,nm,bg,tx,u,btn('','ghost danger icon','Eliminar etiqueta',()=>{ tempTags.splice(idx,1); renderTagManager(); },'trash'));
+    const bg=el('input'); bg.type='color'; bg.value=t.bg; bg.title='Color de fondo';
+    const tx=el('input'); tx.type='color'; tx.value=t.text; tx.title='Color del texto';
+    const pv=el('span','tag-badge'); pv.title='Vista previa';
+    const paint=()=>{ const n=t.name.trim(), e=t.emoji.trim();
+      pv.replaceChildren(e?document.createTextNode(e):el('span','tag-dot'),el('span','tp-name',n||'Sin nombre'));
+      pv.classList.toggle('tp-empty',!n); pv.style.backgroundColor=t.bg; pv.style.color=t.text; };
+    em.addEventListener('input',paint); nm.addEventListener('input',paint);
+    bg.addEventListener('input',()=>{ t.bg=bg.value; paint(); });
+    tx.addEventListener('input',()=>{ t.text=tx.value; paint(); });
+    paint();
+    const pc=el('div','tag-prev-col'); pc.append(pv,el('span','tag-uses',uses[t.id]?pl(uses[t.id],'tarea','tareas'):'sin uso'));
+    row.append(em,nm,bg,tx,pc,btn('','ghost danger icon','Eliminar etiqueta',()=>{ tempTags.splice(idx,1); renderTagManager(); },'trash'));
     list.append(row);
   });
 }
