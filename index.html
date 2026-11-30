@@ -483,6 +483,10 @@ textarea.inactive{display:none}
 .rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rule-match{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:9px 12px;border:1px solid var(--subtle-line);border-radius:8px;background:var(--subtle);color:var(--ink-2);font-size:.88rem}
 .rule-match .ic{color:var(--muted)}
+.rule-match{flex-wrap:wrap}
+.rule-match .rm-txt{flex:1 1 200px;min-width:0}
+@media(max-width:760px){.rule-match button{flex:1 1 100%;margin:2px 0 0}}
+.rule-match button{margin:-3px -4px -3px auto}
 .rules-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
 .set-sec .rules-head h3{margin:0}
 .rules-head .row{gap:8px;flex-wrap:wrap}
@@ -5657,7 +5661,7 @@ function renderRuleTags(){
   const box=$('ruleTags'); box.replaceChildren();
   if(!appState.tags.length){ box.append(el('span','hint','No hay etiquetas.')); return; }
   appState.tags.forEach(t=>{
-    const b=btn('','tag-chip',null,()=>{ ruleEd.tags=ruleEd.tags.includes(t.id)?ruleEd.tags.filter(x=>x!==t.id):[...ruleEd.tags,t.id]; b.setAttribute('aria-pressed',ruleEd.tags.includes(t.id)?'true':'false'); });
+    const b=btn('','tag-chip',null,()=>{ ruleEd.tags=ruleEd.tags.includes(t.id)?ruleEd.tags.filter(x=>x!==t.id):[...ruleEd.tags,t.id]; b.setAttribute('aria-pressed',ruleEd.tags.includes(t.id)?'true':'false'); ruleMatchSoon(); });
     if(t.emoji) b.append(document.createTextNode(t.emoji+' ')); else b.append(el('span','tag-dot'));
     b.append(document.createTextNode(t.name)); b.style.backgroundColor=t.bg; b.style.color=t.text;
     b.setAttribute('aria-pressed',ruleEd.tags.includes(t.id)?'true':'false');
@@ -5673,20 +5677,27 @@ function ruleFromForm(){
 function updateRuleMatch(){
   const m=$('ruleMatch'), r=ruleFromForm();
   if(!r.words.length&&!r.senders.length){ m.hidden=true; return; }
-  let n=0; appState.projects.forEach(p=>p.items.forEach(it=>{ if(it.status==='done') return; const {text,mail}=itemRuleInput(it); if(matchRules(text,mail,[r]).length) n++; }));
-  m.replaceChildren(ic('search','sm'),document.createTextNode(n?`La ${n===1?'cumple':'cumplen'} ${pl(n,'tarea','tareas')} en proceso`:'No la cumple ninguna tarea en proceso'));
+  let n=0, c=0; appState.projects.forEach(p=>p.items.forEach(it=>{ if(it.status==='done') return; const {text,mail}=itemRuleInput(it); if(!matchRules(text,mail,[r]).length) return; n++; if(applyRulesTo(it,p,[r])) c++; }));
+  const txt=!n?'No la cumple ninguna tarea en proceso':`La ${n===1?'cumple':'cumplen'} ${pl(n,'tarea','tareas')} en proceso`+(c?'':(n===1?' (ya aplicada)':' (ya aplicada a todas)'));
+  m.replaceChildren(ic('search','sm'),el('span','rm-txt',txt));
+  if(c) m.append(btn(`Guardar y aplicar a ${pl(c,'tarea','tareas')}`,'secondary small','Guarda la regla y la aplica a las tareas en proceso que la cumplen',()=>saveRule(true),'checks'));
   m.hidden=false;
 }
 let ruleMatchTimer=0;
 const ruleMatchSoon=()=>{ clearTimeout(ruleMatchTimer); ruleMatchTimer=setTimeout(updateRuleMatch,250); };
-function saveRule(){
+function saveRule(apply){
   const r=ruleFromForm(), cond=r.words.length||r.senders.length, act=r.tags.length||r.projectId||r.priority;
   if(!cond||!act){ alert(`A la regla le falta ${cond?'qué hacer: etiquetas, proyecto o prioridad':'cuándo aplicarse: palabras o remitente'}.`); (cond?$('ruleProj'):$('ruleWords')).focus(); return; }
   const isNew=ruleEd.isNew;
   $('ruleModal').close();
+  const changes=[];
+  if(apply===true) appState.projects.forEach(p=>p.items.forEach(it=>{ if(it.status==='done') return; const c=applyRulesTo(it,p,[r]); if(c) changes.push({id:it.id,...c}); }));
   commit(null,()=>{
     const list=appState.rules||(appState.rules=[]), i=list.findIndex(x=>x.id===r.id);
-    if(i>=0){ if(ruleSig(list[i])===ruleSig(r)) return false; list[i]=r; } else list.push(r);
+    const same=i>=0&&ruleSig(list[i])===ruleSig(r);
+    if(same&&!changes.length) return false;
+    if(!same){ if(i>=0) list[i]=r; else list.push(r); }
+    if(changes.length){ applyRuleChanges(changes); return `🏷️ Regla ${isNew?'creada':'guardada'} y aplicada a ${pl(changes.length,'tarea','tareas')}`; }
     return isNew?'🏷️ Regla creada':'🏷️ Regla guardada';
   });
   renderRulesSection();
@@ -5718,15 +5729,15 @@ function applyRulesToExisting(){
   const nMove=changes.filter(c=>c.move).length;
   if(!confirm(`Las reglas cambian ${pl(changes.length,'tarea','tareas')} de ${total} en proceso${nMove?` (${nMove} cambian de proyecto)`:''}. Se puede deshacer. ¿Aplicarlas?`)) return;
   if($('settingsModal').open) $('settingsModal').close();
-  commit(null,()=>{
-    changes.forEach(c=>{
-      const f=findItem(c.id); if(!f) return;
-      f.it.tags=[...f.it.tags,...c.tags];
-      if(c.prio) f.it.priority=c.prio;
-      const dst=c.move&&projById(c.move);
-      if(dst&&dst!==f.p){ f.p.items=f.p.items.filter(i=>i!==f.it); f.it.section=''; dst.items.push(f.it); }
-    });
-    return `🏷️ Reglas aplicadas a ${pl(changes.length,'tarea','tareas')}`;
+  commit(null,()=>{ applyRuleChanges(changes); return `🏷️ Reglas aplicadas a ${pl(changes.length,'tarea','tareas')}`; });
+}
+function applyRuleChanges(changes){
+  changes.forEach(c=>{
+    const f=findItem(c.id); if(!f) return;
+    f.it.tags=[...f.it.tags,...c.tags.filter(id=>!f.it.tags.includes(id))];
+    if(c.prio) f.it.priority=c.prio;
+    const dst=c.move&&projById(c.move);
+    if(dst&&dst!==f.p){ f.p.items=f.p.items.filter(i=>i!==f.it); f.it.section=''; dst.items.push(f.it); }
   });
 }
 
@@ -6423,6 +6434,7 @@ $('ruleSaveBtn').addEventListener('click',saveRule);
 $('ruleDeleteBtn').addEventListener('click',()=>{ if(ruleEd&&!ruleEd.isNew) deleteRule(ruleEd.id); });
 $('ruleWords').addEventListener('input',ruleMatchSoon);
 $('ruleSenders').addEventListener('input',ruleMatchSoon);
+$('ruleProj').addEventListener('change',updateRuleMatch); $('rulePrio').addEventListener('change',updateRuleMatch);
 ['ruleWords','ruleSenders'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); saveRule(); } }));
 $('saveTagsBtn').addEventListener('click',saveTags);
 
