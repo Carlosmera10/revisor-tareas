@@ -5,9 +5,9 @@
 // - Al pulsar una notificación, abre (o enfoca) la app y la tarea correspondiente.
 // - Los botones de la notificación dejan su acción en IndexedDB; la app la aplica
 //   al momento si está abierta, o al abrirla si estaba cerrada.
-const CACHE = "revisor-v14";
+const CACHE = "revisor-v15";
 const FONT_CACHE = "revisor-fonts-1";
-const FILES = ["./", "index.html", "app.webmanifest", "icon-192.png", "icon-512.png"];
+const FILES = ["./", "index.html", "app.webmanifest", "icon-192.png", "icon-512.png", "atajos/nueva.png", "atajos/planificar.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {

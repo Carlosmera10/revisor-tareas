@@ -1711,7 +1711,7 @@ button.ghost.icon.pin-btn.on{color:var(--pin-ink);background:var(--pin-bg)}
   <details class="help-sec"><summary><svg class="ic"><use href="#i-send"/></svg>Enviar a Habitica<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
     <div class="help-body"><ul><li>Conecta tu cuenta en «Ajustes y avisos» → «Habitica». Ahí mismo está dónde encontrar el ID de usuario y el token. Se guardan solo en cada dispositivo.</li><li>En la ficha, pulsa <strong>Habitica</strong>: se guarda la tarea y eliges la dificultad y los recordatorios. Se crea como To-Do con el título, el plazo y las sub-tareas (como lista de comprobación, con las hechas ya marcadas); las notas solo si marcas «Copiar las notas». Si ya estaba enviada, el mismo botón la actualiza.</li><li><strong>Para que el móvil avise</strong>: la app de Habitica programa los recordatorios al arrancar con la tarea ya descargada. Tras enviar, ábrela en el móvil hasta que aparezca la tarea, ciérrala del todo (deslizándola desde las apps recientes) y ábrela otra vez. También vale abrir el To-Do en Habitica y guardarlo.</li><li>Los recordatorios de la tarea solo suenan en el móvil donde esté la app de Habitica; la web de Habitica no los muestra.</li><li>Una tarea repetitiva se envía con su próxima fecha. Cuando pase a la siguiente, pulsa de nuevo Habitica. Si el To-Do ya no existe o está completado, se crea otro.</li><li>Enviar no enlaza las dos apps: completar o cambiar la tarea aquí no cambia nada en Habitica hasta que la actualices.</li></ul></div></details>
   <details class="help-sec"><summary><svg class="ic"><use href="#i-monitor-down"/></svg>Instalar la app<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
-    <div class="help-body"><ul><li><strong>PC (Chrome)</strong>: pulsa «Instalar app» en la barra lateral o el icono de instalar de la barra de direcciones. Si no aparece: menú ⋮ → «Transmitir, guardar y compartir» → «Instalar página como aplicación».</li><li><strong>Android (Chrome)</strong>: menú ⋮ → «Añadir a pantalla de inicio» → «Instalar».</li></ul></div></details>
+    <div class="help-body"><ul><li><strong>PC (Chrome)</strong>: pulsa «Instalar app» en la barra lateral o el icono de instalar de la barra de direcciones. Si no aparece: menú ⋮ → «Transmitir, guardar y compartir» → «Instalar página como aplicación».</li><li><strong>Android (Chrome)</strong>: menú ⋮ → «Añadir a pantalla de inicio» → «Instalar».</li><li><strong>Atajos del icono</strong>: mantén pulsado el icono de la app en el móvil (o clic derecho en su icono de la barra de tareas en el PC) para ir directo a «Añadir tarea» o «Planificar el día». Si la app ya estaba instalada, Android tarda hasta un día en mostrarlos.</li></ul></div></details>
   <details class="help-sec"><summary><svg class="ic"><use href="#i-keyboard"/></svg>Atajos de teclado<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
     <div class="help-body"><ul class="kbd-list" style="padding-left:18px"><li><kbd>/</kbd> (en teclado español, <kbd>Mayús</kbd>+<kbd>7</kbd>): ir al buscador</li><li><kbd>P</kbd>: abrir el planificador; dentro, <kbd>1</kbd>–<kbd>4</kbd> eligen la fecha, <kbd>→</kbd> o <kbd>S</kbd> pasa a la siguiente, <kbd>←</kbd> vuelve y <kbd>H</kbd> marca como hecha</li><li><kbd>Q</kbd> o <kbd>N</kbd>: escribir una tarea nueva</li><li><kbd>[</kbd>: plegar o desplegar la barra lateral (en el ordenador)</li><li><kbd>?</kbd>: abrir estas instrucciones</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd>: deshacer el último cambio</li><li><kbd>Ctrl</kbd>+<kbd>Intro</kbd>: guardar la ficha abierta</li><li><kbd>Esc</kbd>: cerrar ventanas, limpiar la búsqueda o terminar la selección</li></ul></div></details>
   <div class="modal-footer"><span></span><button type="button" id="helpDoneBtn">Cerrar</button></div>
@@ -6669,6 +6669,11 @@ window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredP
 window.addEventListener('appinstalled',()=>{ deferredPrompt=null; $('installBtn').hidden=true; showToast('App instalada',{icon:'monitor-down'}); });
 
 /* ================= Arranque ================= */
+function launchAction(a){
+  if(document.querySelector('dialog[open]')) return;
+  if(a==='nueva'){ if(isMobile()) openQuickAdd(); else { $('qaInput').focus(); window.scrollTo({top:0}); } }
+  else if(a==='planificar') openPlanner();
+}
 function syncControls(){
   $('searchFilter').value=ui.search; $('statusFilter').value=ui.status; $('priorityFilter').value=ui.priority; $('sortSelect').value=ui.sort;
 }
@@ -6691,6 +6696,9 @@ function syncControls(){
   }
   const q=new URLSearchParams(location.search);
   if(q.get('item')){ const pid=q.get('project'), iid=q.get('item'); history.replaceState(null,'',location.pathname); setTimeout(()=>openItemById(pid,iid),50); }
+  /* Atajos del icono (mantener pulsado en Android o clic derecho en la barra de tareas): ?abrir=nueva | planificar */
+  const abrirQ=q.get('abrir');
+  if(abrirQ){ history.replaceState(null,'',location.pathname); setTimeout(()=>launchAction(abrirQ),120); }
   setTimeout(tick,1500);
   setInterval(tick,30000);
   /* Sincronización: al abrir, al volver a la app, al recuperar la conexión y cada pocos minutos */

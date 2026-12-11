@@ -11,5 +11,9 @@
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "Añadir tarea", "short_name": "Añadir", "url": "./?abrir=nueva", "icons": [{ "src": "atajos/nueva.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Planificar el día", "short_name": "Planificar", "url": "./?abrir=planificar", "icons": [{ "src": "atajos/planificar.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }
