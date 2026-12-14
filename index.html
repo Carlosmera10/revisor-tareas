@@ -562,6 +562,7 @@ body.sync-error #openSettingsBtn::after{content:"";position:absolute;top:8px;rig
 .help-body ul{margin:0;padding-left:18px}
 .help-body li{margin:4px 0}
 .help-body p{margin:6px 0}
+.help-body pre{margin:6px 0 8px;padding:8px 10px;background:var(--sunken);color:var(--ink);border-radius:8px;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* Planificador */
 .plan-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
@@ -1676,6 +1677,11 @@ button.ghost.icon.pin-btn.on{color:var(--pin-ink);background:var(--pin-bg)}
     <div class="help-body"><ul><li><strong>Fijar arriba</strong>: con el <strong>icono de la chincheta</strong> de la tarjeta (en el móvil, «⋯» → «Fijar arriba»). La tarea sale resaltada arriba de su proyecto y en «Hoy», en el grupo «Fijadas», aunque no tenga fecha. Al finalizarla deja de estar fijada.</li><li><strong>Secciones</strong>: dividen un proyecto en partes. Créalas con «Añadir sección», al final de la lista (en el móvil también en «Más»). Pulsa el nombre para plegarla o desplegarla; también «Sin sección».</li><li>Para meter una tarea en una sección: arrástrala sobre otra tarea de la sección o sobre su título, usa el campo «Sección» de la ficha o escribe <code>/Nombre</code> al añadirla. El <strong>+</strong> de la sección añade una tarea en ella.</li><li>En el ordenador, al pasar el ratón por la sección aparecen los botones para renombrarla, subirla, bajarla o eliminarla. En el móvil, en su «⋯». Al eliminarla, sus tareas pasan a «Sin sección».</li><li>En el <strong>Kanban</strong>, «Columnas» permite ver las columnas por estado o por sección. Arrastrar entre columnas cambia el estado o la sección.</li><li class="pc-only">En el ordenador, cada columna de sección se pliega con la flecha de su título y queda como una franja estrecha con su nombre y el número de tareas. Se despliega pulsándola. Se puede soltar una tarea encima. Plegar una sección en la lista también la pliega en el Kanban, y al revés.</li><li class="pc-only">Si en el ordenador no caben todas las columnas: usa las <strong>flechas ‹ ›</strong> de los lados o las teclas <strong>← →</strong>, arrastra el fondo del tablero con el ratón, o lleva una tarjeta al borde y el tablero avanzará solo.</li><li>Las secciones se sincronizan; plegarlas y la forma del Kanban son de cada dispositivo.</li></ul></div></details>
   <details class="help-sec"><summary><svg class="ic"><use href="#i-plus"/></svg>Añadir escribiendo<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
     <div class="help-body"><p>Escribe la tarea en el campo de arriba (en el móvil, con el botón <strong>+</strong>) y pulsa <kbd>Intro</kbd>. Lo que reconozca aparece debajo; pulsa la <strong>×</strong> de una ficha si no quieres que lo interprete.</p><ul><li><strong>Fecha:</strong> hoy, mañana, pasado mañana, el lunes, el próximo viernes, la semana que viene, el mes que viene, fin de semana, fin de mes, en 3 días, dentro de 2 semanas, el día 15, 15/11, 3 de diciembre, 25 oct.</li><li><strong>Hora:</strong> a las 10, a las 9:30, 17h, a las 5 de la tarde, esta tarde, mañana por la mañana, a mediodía. Con hora, la tarea avisa a esa hora.</li><li><strong>Repetición:</strong> cada día, cada lunes y jueves, días laborables, cada semana, cada mes el día 6, el día 6 de cada mes, cada 2 semanas, cada año.</li><li><strong>Proyecto:</strong> <code>#Trabajo</code> (sin el emoji; vale la primera palabra si no hay duda).</li><li><strong>Sección:</strong> <code>/Datos</code>, dentro del proyecto indicado o del actual.</li><li><strong>Etiqueta:</strong> <code>@Revisión</code>. Si no existe, se crea.</li><li><strong>Prioridad:</strong> <code>!alta</code>, <code>!urgente</code>, o <code>!!</code> (alta) y <code>!!!</code> (urgente).</li><li>Ejemplo: «Informe provincial mañana a las 10 #Trabajo !alta @Revisión».</li><li><kbd>Mayús</kbd>+<kbd>Intro</kbd> o «Ficha» abren la ficha completa con lo que hayas escrito. Tecla <kbd>Q</kbd> para ir al campo.</li></ul></div></details>
+  <details class="help-sec"><summary><svg class="ic"><use href="#i-checks"/></svg>Pegar tareas con sub-tareas<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
+    <div class="help-body"><p>Sirve para pegar de una vez una tarea con todas sus sub-tareas (por ejemplo, la que te prepara Claude a partir de un correo). El texto tiene esta forma:</p><pre>Título de la tarea !alta 22/12/2026
+&gt; Notas (opcional; una línea por cada «&gt;»)
+- [ ] 🔎 Primera sub-tarea
+- [ ] 📥 Segunda sub-tarea</pre><ul><li><strong>Dónde pegarlo</strong>: en «Añadir tarea» (en el móvil, con el botón <strong>+</strong>) o, en el ordenador, con <kbd>Ctrl</kbd>+<kbd>V</kbd> fuera de cualquier campo. Se abre la ficha rellena para que la revises; pulsa «Guardar».</li><li>El título se interpreta como en «Añadir escribiendo»: <code>!alta</code>, una fecha, <code>#proyecto</code> o <code>@etiqueta</code> al final se convierten en prioridad, fecha, proyecto o etiqueta.</li><li><strong>Varias tareas a la vez</strong>: pon un bloque detrás de otro (una línea de título después de las sub-tareas empieza otra tarea). Se crean directamente en el proyecto en el que estás, cada una con sus sub-tareas.</li><li><strong>Solo sub-tareas</strong>: en la ficha, pega varias líneas en el campo «Añade una sub-tarea»: cada línea es una sub-tarea, con o sin guiones, números o casillas. Si pegas el bloque entero, el título y las notas también se rellenan (el título solo si está vacío).</li><li>Una casilla marcada (<code>- [x]</code>) entra ya hecha. Las líneas vacías, «Sub-tareas:» y las marcas <code>```</code> se ignoran.</li></ul></div></details>
   <details class="help-sec"><summary><svg class="ic"><use href="#i-mail"/></svg>Correos a tareas (ordenador)<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
     <div class="help-body"><ul><li><strong>Arrastra un correo de Outlook</strong> a la ventana de la app y suéltalo: se abre la ficha con el asunto como título y, en las notas, el remitente, la fecha, los destinatarios, los nombres de los adjuntos y el texto. Elige fecha y proyecto y guarda.</li><li>Si sueltas varios correos a la vez, se crean directamente en el proyecto en el que estás.</li><li>También vale un archivo <strong>.eml</strong> (por ejemplo, un correo guardado desde el nuevo Outlook o desde el navegador).</li><li><strong>Desde Gmail</strong> no se puede arrastrar el correo de la lista (Gmail solo entrega un enlace). Abre el correo, pulsa los tres puntos <strong>⋮</strong> junto a «Responder» → <strong>«Descargar mensaje»</strong> y arrastra a la app el archivo .eml descargado (desde el aviso de descargas de Chrome o desde la carpeta Descargas). También vale «Reenviar» y pegar, como se explica abajo.</li><li><strong>Copiar con remitente y fecha</strong>: abre el correo, pulsa «Reenviar», haz clic en el texto, <kbd>Ctrl</kbd>+<kbd>A</kbd> y <kbd>Ctrl</kbd>+<kbd>C</kbd>, descarta el reenvío y pega en la app. El bloque «De / Enviado / Para / Asunto» que añade Outlook se reconoce aunque tu firma vaya delante.</li><li><strong>Pegar</strong>: copia el texto de un correo (con sus líneas «De:», «Enviado:», «Asunto:», o sin ellas) y pulsa <kbd>Ctrl</kbd>+<kbd>V</kbd> en la app, fuera de cualquier campo, o pégalo en «Añadir tarea». Un texto de una sola línea se queda en «Añadir tarea» como siempre.</li><li>Se quitan los «RE:», «RV:» y «FW:» del asunto. Los adjuntos no se guardan (solo sus nombres) y el texto muy largo se recorta.</li><li>El correo no sale de tu ordenador: todo se lee dentro de la app.</li></ul></div></details>
   <details class="help-sec"><summary><svg class="ic"><use href="#i-sliders"/></svg>Reglas automáticas<svg class="ic sm chev"><use href="#i-chev-right"/></svg></summary>
@@ -5124,6 +5130,102 @@ async function handleMailFiles(files){
   mailsToTasks(mails);
 }
 
+/* ================= Pegar tareas con sub-tareas =================
+   Formato (el mismo que sale al copiar una tarea como texto):
+     Título de la tarea #proyecto @etiqueta !alta 22/12/2026
+     > Línea de notas (opcional, puede haber varias)
+     - [ ] Sub-tarea
+     - [x] Sub-tarea ya hecha
+   Una línea normal después de las sub-tareas empieza otra tarea. */
+const BLK_CHECK=/^\s*(?:[-*+•]\s*)?\[( |x|X)\]\s*(.*)$/;
+const BLK_BULLET=/^\s*(?:[-*+•·▪◦–]|\d{1,2}[.)])\s+(.*)$/;
+const BLK_SKIP=/^\s*(?:```.*|~~~.*|sub-?tareas\s*:?|subtasks\s*:?|notas\s*:?)\s*$/i;
+const blkClean=s=>String(s||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/^`(.*)`$/,'$1').replace(/\s+/g,' ').trim();
+function blkSub(line){
+  let m=line.match(BLK_CHECK); if(m) return {title:blkClean(m[2]),done:m[1]!==' '};
+  m=line.match(BLK_BULLET); if(m) return {title:blkClean(m[1]),done:false};
+  return null;
+}
+/* Es un bloque de tareas si alguna línea es una casilla «- [ ]» y no parece un correo */
+const isTaskBlock=t=>!looksLikeMail(t)&&String(t||'').split(/\r?\n/).some(l=>BLK_CHECK.test(l));
+function parseTaskBlocks(text){
+  const out=[]; let cur=null;
+  const start=title=>{ cur={title,notes:[],subs:[]}; out.push(cur); };
+  for(const raw of String(text||'').replace(/\r\n?/g,'\n').split('\n')){
+    if(!raw.trim()||BLK_SKIP.test(raw)) continue;
+    const s=blkSub(raw);
+    if(s){ if(!s.title) continue; if(!cur) start(''); cur.subs.push(s); continue; }
+    const q=raw.match(/^\s*>\s?(.*)$/);
+    if(q){ if(!cur) start(''); cur.notes.push(q[1].trimEnd()); continue; }
+    const title=blkClean(raw.replace(/^\s*#{1,6}\s+/,'').replace(/^\s*(?:t[ií]tulo(?:\s+de\s+la\s+tarea)?|tarea)\s*:\s*/i,''));
+    if(!title) continue;
+    if(!cur||cur.subs.length) start(title);
+    else if(!cur.title) cur.title=title;
+    else cur.notes.push(title);
+  }
+  return out.filter(b=>b.title||b.subs.length);
+}
+/* Rellena la ficha abierta con un bloque: título (interpretado como en «Añadir escribiendo»), notas y sub-tareas */
+function fillModalFromBlock(b,{keepTitle=false}={}){
+  if(b.title&&!(keepTitle&&$('modTitle').value.trim())){
+    const r=parseQuick(b.title);
+    let tagIds=r.tags;
+    if(r.newTags.length) commit(null,()=>{ tagIds=[...r.tags,...qaEnsureTags(r.newTags)]; });
+    $('modTitle').value=r.title||b.title;
+    if(r.projectId){ $('modProject').value=r.projectId; fillSectionSelect(r.sectionId||''); }
+    if(r.priority) $('modPriority').value=r.priority;
+    if(r.dueDate){ $('modDate').value=r.dueDate; $('modTime').value=r.dueTime||''; if(r.dueTime) $('modReminder').value='at'; }
+    if(r.rec){ recToForm(r.rec,$('modDate').value); $('recBox').open=true; }
+    tempItemTags=[...new Set([...tempItemTags,...tagIds])];
+    if(modRules.on){ modRules.off={tags:new Set(),proj:!!r.projectId,prio:!!r.priority}; }
+  }
+  if(b.notes.length){ const n=$('modNotes'); n.value=(n.value.trim()?n.value.replace(/\s+$/,'')+'\n\n':'')+b.notes.join('\n').trim(); showMarkdownEdit(); }
+  b.subs.forEach(s=>tempSubtasks.push({id:newId(),title:s.title,done:!!s.done}));
+  if(b.subs.length) modSubFold=false;
+  $('modTime').disabled=$('modReminder').disabled=!$('modDate').value;
+  renderDateChips(); renderTagPicker(); renderTempSubtasks(); updateRecUI();
+  if(modRules.on) modalRulesRefresh();
+  return b.subs.length;
+}
+/* Una tarea: abre la ficha rellena para revisarla. Varias: se crean directamente, con sus sub-tareas. */
+function pasteBlocks(blocks){
+  blocks=(blocks||[]).filter(Boolean); if(!blocks.length) return false;
+  if(blocks.length===1){
+    if($('itemModal').open) return false;
+    openModal(); fillModalFromBlock(blocks[0]);
+    setTimeout(()=>{ const t=$('modTitle'); t.focus(); if(!t.value) return; t.setSelectionRange(t.value.length,t.value.length); },30);
+    return true;
+  }
+  const base=addTarget(), dueDef=qaDefaultDate();
+  commit(null,()=>{
+    const used=new Set(); let subs=0;
+    blocks.forEach(b=>{
+      const r=parseQuick(b.title||''), title=r.title||b.title||(b.subs[0]&&b.subs[0].title)||'Tarea sin título';
+      const o=ruleOutcome(matchRules(title,null),{tags:new Set(r.tags),proj:!!r.projectId,prio:!!r.priority});
+      const dst=projById(r.projectId||o.projectId)||base; used.add(dst);
+      const due=r.dueDate||dueDef, vt=ui.mode==='tag'&&getTag(ui.tagView)?[ui.tagView]:[];
+      let section=r.sectionId; if(section&&!(dst.sections||[]).some(y=>y.id===section)) section='';
+      subs+=b.subs.length;
+      dst.items.push(normalizeItem({title,notes:b.notes.join('\n').trim(),subtasks:b.subs.map(s=>({id:newId(),title:s.title,done:!!s.done})),
+        tags:[...new Set([...vt,...r.tags,...o.tags,...qaEnsureTags(r.newTags)])],priority:r.priority||o.priority||'normal',
+        dueDate:due,dueTime:due?r.dueTime:'',reminder:due&&r.dueTime?'at':'none',status:'pending',recurrence:r.rec?{...r.rec,anchor:due}:null,section}));
+    });
+    const where=used.size===1?` en «${[...used][0].name||'Sin título'}»`:' en varios proyectos';
+    return `✅ ${pl(blocks.length,'tarea creada','tareas creadas')} con ${pl(subs,'sub-tarea','sub-tareas')}${where}`;
+  });
+  return true;
+}
+/* Pegar varias líneas en el campo de sub-tarea: una sub-tarea por línea */
+function pasteSubtaskLines(txt){
+  if(isTaskBlock(txt)){
+    const bs=parseTaskBlocks(txt);
+    if(bs.length===1) return fillModalFromBlock(bs[0],{keepTitle:true});
+    return fillModalFromBlock({title:'',notes:[],subs:bs.flatMap(b=>b.title?[{title:b.title,done:false},...b.subs]:b.subs)});
+  }
+  const subs=String(txt).replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()&&!BLK_SKIP.test(l)).map(l=>blkSub(l)||{title:blkClean(l),done:false}).filter(s=>s.title);
+  return fillModalFromBlock({title:'',notes:[],subs});
+}
+
 /* ================= Reglas automáticas ================= */
 /* En los correos solo se mira el asunto, el remitente y el principio del texto (hasta la parte citada o la firma) */
 const RULE_INTRO_MAX=1000;
@@ -6338,6 +6440,18 @@ $('itemModal').addEventListener('keydown',e=>{
 });
 $('modNewSubtask').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){ e.preventDefault(); e.stopPropagation(); $('modAddSubtaskBtn').click(); } });
 $('modSubToggle').addEventListener('click',()=>{ modSubFold=!modSubFold; if(editingItemId) setSubFold(editingItemId,modSubFold); paintSubHead(); });
+$('modNewSubtask').addEventListener('paste',e=>{
+  const txt=e.clipboardData?e.clipboardData.getData('text/plain'):'';
+  if(!txt||!/\n\s*\S/.test(txt.trim())) return;
+  e.preventDefault(); pasteSubtaskLines(txt); $('modNewSubtask').focus();
+});
+/* Pegar un bloque «título + - [ ] sub-tareas» en el título de la ficha */
+$('modTitle').addEventListener('paste',e=>{
+  const txt=e.clipboardData?e.clipboardData.getData('text/plain'):'';
+  if(!isTaskBlock(txt)) return;
+  e.preventDefault(); const bs=parseTaskBlocks(txt);
+  if(bs.length===1) fillModalFromBlock(bs[0]); else pasteSubtaskLines(txt);
+});
 $('modAddSubtaskBtn').addEventListener('click',()=>{
   const v=$('modNewSubtask').value.trim(); if(!v) return;
   tempSubtasks.push({id:newId(),title:v,done:false}); modSubFold=false; $('modNewSubtask').value=''; renderTempSubtasks(); $('modNewSubtask').focus();
@@ -6367,7 +6481,8 @@ $('itemModal').addEventListener('paste',e=>{
   if(files.length){ e.preventDefault(); addMailCommentFiles(files); return; }
   const txt=cd.getData('text/plain')||''; if(!txt.trim()) return;
   e.preventDefault();
-  if(looksLikeMail(txt)) addMailComments([textMailParse(txt)]);
+  if(isTaskBlock(txt)) pasteSubtaskLines(txt);
+  else if(looksLikeMail(txt)) addMailComments([textMailParse(txt)]);
   else { if(!ui.cmOpen) setCmOpen(true); const i=$('cmInput'); i.value=(i.value?i.value+'\n':'')+txt.trim(); i.focus(); }
 });
 /* Soltar correos (.msg / .eml) sobre la ficha abierta: se añaden como comentarios */
@@ -6628,14 +6743,25 @@ $('importFile').addEventListener('change',async e=>{
   });
 }
 /* Pegar un correo: Ctrl+V fuera de los campos, o en «Añadir tarea» si el texto tiene varias líneas */
+/* Pegar tareas con sub-tareas («- [ ]») en «Añadir tarea», también en el móvil */
+$('qaInput').addEventListener('paste',e=>{
+  const txt=e.clipboardData?e.clipboardData.getData('text/plain'):'';
+  if(!isTaskBlock(txt)) return;
+  e.preventDefault();
+  const bs=parseTaskBlocks(txt), typed=$('qaInput').value.trim();
+  if(bs.length===1&&!bs[0].title&&typed) bs[0].title=typed;
+  $('qaInput').value=''; qaIgnored.clear(); qaOffReset(); renderQaChips(); closeQuickAdd();
+  pasteBlocks(bs);
+});
 document.addEventListener('paste',e=>{
-  if(isMobile()||document.querySelector('dialog[open]')) return;
+  if(e.defaultPrevented||isMobile()||document.querySelector('dialog[open]')) return;
   const tg=e.target, inQa=tg&&tg.id==='qaInput', inField=tg&&(['INPUT','TEXTAREA','SELECT'].includes(tg.tagName)||tg.isContentEditable);
   if(inField&&!inQa) return;
   const files=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>/\.(msg|eml)$/i.test(f.name||''));
   if(files.length){ e.preventDefault(); handleMailFiles(files); return; }
   const txt=e.clipboardData?e.clipboardData.getData('text/plain'):'';
   if(!txt||!txt.trim()) return;
+  if(!inField&&isTaskBlock(txt)){ e.preventDefault(); pasteBlocks(parseTaskBlocks(txt)); return; }
   const multi=/\n\s*\S/.test(txt.trim());
   if(inQa&&!multi&&!looksLikeMail(txt)) return;
   if(!inField&&!multi&&!looksLikeMail(txt)){ e.preventDefault(); $('qaInput').focus(); $('qaInput').value=txt.trim(); renderQaChips(); return; }
@@ -6706,7 +6832,7 @@ function syncControls(){
   setInterval(()=>{ if(!document.hidden) syncNow(); },180000);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&syncCfg&&Date.now()-tsOf(syncCfg.lastSync)>60000) syncNow(); });
   window.addEventListener('online',()=>syncNow());
-  window.__revisor={get state(){return appState;},fcPipOpen,get pipWin(){return pipWin;},abRun,abTick,abDue,abPick,abOff,get abErr(){return abErr;},get abNeed(){return abNeed;},setAbDir(d){abDir=d;},setSubFold,subFolded,habPayload,msgParse,emlParse,textMailParse,mailNotes,mailTitle,mailsToTasks,switchToTag,renderTagNav,matchRules,mailIntro,ruleOutcome,mailOutcome,openRulesSettings,openRuleEditor,renderRulesSection,openModal,get tempItemTags(){return tempItemTags;},parseQuick:(t,ig)=>parseQuick(t,new Set(ig||[])),computeNext,firstOccurrence,recSummary,normalizeState,parseMD,undo,quickDates,mergeStates,trashItems,restoreTrash,kbStepPc,kbPc,setView,get ui(){return ui;},fcStart,fcStop,fcTick,fcPause,focusCsv,fcStreak,get fs(){return fs;},purgeTrash,drainNotifActions,checkReminders,encryptState,decryptEnv,fingerprint,syncNow,get syncCfg(){return syncCfg;},setSyncCfg(c){ syncCfg=c; keyCache.id=''; },whenSaved:()=>new Promise(r=>{ const w=()=>persisting?setTimeout(w,20):r(); w(); })};
+  window.__revisor={get state(){return appState;},fcPipOpen,get pipWin(){return pipWin;},abRun,abTick,abDue,abPick,abOff,get abErr(){return abErr;},get abNeed(){return abNeed;},setAbDir(d){abDir=d;},setSubFold,subFolded,habPayload,msgParse,emlParse,textMailParse,parseTaskBlocks,isTaskBlock,pasteBlocks,pasteSubtaskLines,mailNotes,mailTitle,mailsToTasks,switchToTag,renderTagNav,matchRules,mailIntro,ruleOutcome,mailOutcome,openRulesSettings,openRuleEditor,renderRulesSection,openModal,get tempItemTags(){return tempItemTags;},parseQuick:(t,ig)=>parseQuick(t,new Set(ig||[])),computeNext,firstOccurrence,recSummary,normalizeState,parseMD,undo,quickDates,mergeStates,trashItems,restoreTrash,kbStepPc,kbPc,setView,get ui(){return ui;},fcStart,fcStop,fcTick,fcPause,focusCsv,fcStreak,get fs(){return fs;},purgeTrash,drainNotifActions,checkReminders,encryptState,decryptEnv,fingerprint,syncNow,get syncCfg(){return syncCfg;},setSyncCfg(c){ syncCfg=c; keyCache.id=''; },whenSaved:()=>new Promise(r=>{ const w=()=>persisting?setTimeout(w,20):r(); w(); })};
 })();
 })();
 </script>

@@ -15,6 +15,7 @@ Gestor personal de proyectos y tareas, instalable como app (PWA) en el PC (Chrom
 - **Añadir escribiendo en español** (teclas `Q` / `N`): entiende fechas, horas, repeticiones, `#proyecto`, `@etiqueta` y `!alta` / `!urgente`.
 - **Repetitivas**: al completarlas, la misma tarea pasa a su siguiente fecha.
 - **Sub-tareas plegables**: en la tarjeta y en la ficha, pulsando su título. La elección es de cada dispositivo.
+- **Pegar tareas con sub-tareas**: un bloque «Título + `- [ ]` sub-tareas» pegado en «Añadir tarea» (o con Ctrl+V fuera de los campos) abre la ficha rellena; varios bloques crean varias tareas. En la ficha, varias líneas pegadas en «Añade una sub-tarea» crean una sub-tarea por línea.
 - **Archivo**: las finalizadas se archivan solas y la app recuerda revisarlas pasados 1, 3 o 6 meses.
 - **Papelera**: lo borrado (tareas, proyectos y tareas del archivo) se guarda 30 días, se sincroniza y se puede restaurar.
 - **Fijadas**: con la chincheta, una tarea sale resaltada arriba de su proyecto y en «Hoy» (grupo «Fijadas»), aunque no tenga fecha.
