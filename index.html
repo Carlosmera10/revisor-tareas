@@ -2,18 +2,20 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kYwvRFx+C1iklSmqxYAjrQCtjjuPEtzaIXUWJvJMZJY=' 'sha256-kLvvWpLiNn/0xuyQB6pulzySsOWU/e5Nmi9Dpy5CNAw='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://habitica.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18223a">
 <meta name="description" content="Gestor de proyectos y tareas con planificador, vista Hoy, prioridades, etiquetas, tareas repetitivas y avisos.">
 <link rel="manifest" href="app.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <title>Revisor de Proyectos y Tareas</title>
 <script>(function(){try{var u=JSON.parse(localStorage.getItem('revisorGeneral_v9_ui')||'{}'),t=u.theme;if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0b0e15';}}catch(e){}})();</script>
 <style>
+/* Tipografía Public Sans servida desde la propia app (licencia OFL en fuentes/): sin conexiones a Google */
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(fuentes/public-sans-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Public Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url(fuentes/public-sans-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;
   --paper:#f4f5f7;--panel:#fff;--ink:#18223a;--muted:#5b6579;--faint:#8a93a5;--line:#e1e5ec;--line-strong:#cbd2de;
   --accent:#2747b8;--accent-ink:#1c3592;--accent-soft:#eaeefb;--accent-line:#b9c6f0;--accent-strong:#22336f;
@@ -1830,7 +1832,8 @@ function quickDates(){
 /* ---- Markdown seguro ---- */
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function unesc(s){return String(s).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');}
-function safeUrl(u){u=String(u||'').trim(); return /^(https?:\/\/|mailto:|tel:)/i.test(u)?u:'';}
+/* Enlaces: solo http, https y mailto (nada de javascript:, data:, tel:…) */
+function safeUrl(u){u=String(u||'').trim(); return /^(https?:\/\/|mailto:)/i.test(u)&&!/[\u0000-\u001f\u007f]/.test(u)?u:'';}
 function parseMD(md){
   if(!md) return '';
   let h=esc(md);
@@ -4091,7 +4094,7 @@ function archiveMd(entries){
   return out.join('\n');
 }
 function downloadText(name,text){
-  const blob=new Blob([text],{type:'text/markdown;charset=utf-8'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+  const blob=new Blob([text],{type:(/\.csv$/i.test(name)?'text/csv':'text/markdown')+';charset=utf-8'}), url=URL.createObjectURL(blob), a=document.createElement('a');
   a.href=url; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function archKeep(ids){ const set=new Set(ids), now=new Date().toISOString(); commit(null,()=>{ let n=0; appState.archive.forEach(a=>{ if(set.has(a.item.id)){ a.reviewedAt=now; n++; } }); return n?`📦 ${pl(n,'tarea conservada','tareas conservadas')} en el archivo`:false; }); renderArchive(); }
@@ -4269,7 +4272,7 @@ async function fcPipOpen(auto){
     const w=await documentPictureInPicture.requestWindow({width:340,height:116});
     pipWin=w; const d=w.document;
     d.title='Concentración'; d.documentElement.lang='es';
-    document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"]').forEach(l=>d.head.append(l.cloneNode()));
+    const ff=d.createElement('style'); ff.textContent=['normal','italic'].map(k=>`@font-face{font-family:"Public Sans";font-style:${k};font-weight:100 900;src:url(${new URL('fuentes/public-sans-latin-wght-'+k+'.woff2',location.href).href}) format("woff2")}`).join(''); d.head.append(ff);
     const st=d.createElement('style'); st.textContent=PIP_CSS; d.head.append(st);
     d.body.append($('iconSprite').cloneNode(true));
     const root=d.createElement('div'); root.id='pip'; root.setAttribute('role','timer'); d.body.append(root);
@@ -4492,7 +4495,7 @@ function renderFocus(){
   $('fcBreak').value=st.focusBreak; $('fcLong').value=st.focusLong; $('fcGoal').value=st.focusGoal; $('fcSound').checked=st.focusSound; $('fcPip').checked=st.focusPip; $('fcPipLbl').hidden=!pipOk(); $('fcCsvBtn').disabled=!appState.focus.length;
 }
 function focusCsv(){
-  const q=v=>{ let t=String(v??''); if(/^[=+\-@]/.test(t)) t="'"+t; return /[;"\n\r]/.test(t)?`"${t.replace(/"/g,'""')}"`:t; }, rows=[['Fecha','Inicio','Minutos','Tarea','Proyecto','Sesión completa'].join(';')];
+  const q=v=>{ let t=String(v??''); if(/^[\s\u00a0]*[=+\-@\t\r]/.test(t)||/^[\t\r]/.test(t)) t="'"+t; /* contra fórmulas al abrir en Excel */ return /[;"\n\r]/.test(t)?`"${t.replace(/"/g,'""')}"`:t; }, rows=[['Fecha','Inicio','Minutos','Tarea','Proyecto','Sesión completa'].join(';')];
   appState.focus.forEach(x=>{ const d=new Date(x.at); rows.push([ymd(d),d.toTimeString().slice(0,5),(x.sec/60).toFixed(1).replace('.',','),q(x.title||'Sin tarea concreta'),q(x.pname),x.full?'Sí':'No'].join(';')); });
   return '\ufeff'+rows.join('\r\n')+'\r\n';
 }
@@ -4738,11 +4741,12 @@ async function sendHab(){
 function renderHabSection(){
   const c=habCfg();
   $('habStatus').textContent=c?`Conectada${c.name?' como '+c.name:''}.`:'Sin conectar.';
-  $('habUser').value=c?c.user:''; $('habToken').value=c?c.token:'';
+  $('habUser').value=c?c.user:''; $('habToken').value=''; /* el token guardado no se vuelve a mostrar */
+  $('habToken').placeholder=c?'(guardado; escribe uno nuevo para cambiarlo)':'';
   $('habOffBtn').hidden=!c; $('habSetMsg').hidden=true; $('habConnectBtn').disabled=false; $('habConnectBtn').textContent='Conectar';
 }
 async function connectHab(){
-  const user=$('habUser').value.trim(), token=$('habToken').value.trim(), msg=t=>{ $('habSetMsg').textContent=t; $('habSetMsg').hidden=!t; };
+  const old=habCfg(), user=$('habUser').value.trim(), token=$('habToken').value.trim()||(old&&old.user===user?old.token:''), msg=t=>{ $('habSetMsg').textContent=t; $('habSetMsg').hidden=!t; };
   const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if(!uuid.test(user)){ msg('El ID de usuario no tiene el formato correcto.'); $('habUser').focus(); return; }
   if(!uuid.test(token)){ msg('El token no tiene el formato correcto.'); $('habToken').focus(); return; }
@@ -6028,6 +6032,7 @@ async function readGist(id){
   const g=await (await gh('/gists/'+encodeURIComponent(id))).json(), f=g.files&&g.files[SYNC_FILE];
   if(!f) return null;
   if(f.truncated||typeof f.content!=='string'){
+    if(!/^https:\/\/gist\.githubusercontent\.com\//.test(String(f.raw_url||''))) throw syncErr('http','GitHub ha devuelto una dirección inesperada.');
     let r; try{ r=await fetch(f.raw_url,{cache:'no-store'}); }catch(e){ throw syncErr('network','No se ha podido conectar con GitHub.'); }
     if(!r.ok) throw syncErr('http','GitHub ha respondido con un error ('+r.status+').');
     return r.text();

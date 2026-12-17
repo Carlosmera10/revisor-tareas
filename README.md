@@ -71,4 +71,16 @@ En la ficha, el botón **Habitica** guarda la tarea y crea (o actualiza) un To-D
 
 ## Publicación
 
-Se sirve con GitHub Pages desde la rama `main`, carpeta `/ (root)`. Archivos: `index.html`, `sw.js`, `app.webmanifest`, `icon-192.png`, `icon-512.png`. Si cambia `sw.js`, hay que subir antes el número de `CACHE`.
+Se sirve con GitHub Pages desde la rama `main`, carpeta `/ (root)`. Archivos: `index.html`, `sw.js`, `app.webmanifest`, `icon-192.png`, `icon-512.png`, `atajos/` y `fuentes/` (tipografía Public Sans, licencia OFL). Si cambia `sw.js`, hay que subir antes el número de `CACHE`.
+
+## Seguridad
+
+Todas las apps de `carlosmera10.github.io` comparten el mismo `localStorage`, así que esta tiene que ser segura también por las demás.
+
+- **Política de seguridad (CSP)** en la etiqueta `<meta>` de `index.html`: solo se ejecutan los dos scripts propios (por su huella SHA-256) y solo se puede conectar con `api.github.com`, `gist.githubusercontent.com` (sincronización) y `habitica.com`. Nada de Google ni de otros terceros: la tipografía va en `fuentes/`.
+- **Cada vez que cambie algo dentro de un `<script>` de `index.html`** hay que recalcular las huellas, o la app no arrancará:
+  `python3 herramientas/actualizar-csp.py`
+- **Prueba de seguridad** (XSS, enlaces, CSP, conexiones, claves de `localStorage`, secretos en copias e historial, CSV):
+  `pip install playwright && python3 pruebas/prueba-seguridad.py`
+- Textos de fuera (notas, correos, importaciones, sincronización) se muestran siempre como texto; las notas pasan por `parseMD`, que escapa todo antes de dar formato. Enlaces: solo `http`, `https` y `mailto`.
+- Solo usa claves propias de `localStorage` (`revisorGeneral_…`) y nunca lee las de otras apps.
