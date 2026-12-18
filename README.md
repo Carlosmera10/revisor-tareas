@@ -82,5 +82,6 @@ Todas las apps de `carlosmera10.github.io` comparten el mismo `localStorage`, as
   `python3 herramientas/actualizar-csp.py`
 - **Prueba de seguridad** (XSS, enlaces, CSP, conexiones, claves de `localStorage`, secretos en copias e historial, CSV):
   `pip install playwright && python3 pruebas/prueba-seguridad.py`
+- GitHub ejecuta la prueba sola en cada cambio (pestaña **Actions → Prueba de seguridad**). Para lanzarla a mano: **Actions → Prueba de seguridad → Run workflow → Run workflow**.
 - Textos de fuera (notas, correos, importaciones, sincronización) se muestran siempre como texto; las notas pasan por `parseMD`, que escapa todo antes de dar formato. Enlaces: solo `http`, `https` y `mailto`.
 - Solo usa claves propias de `localStorage` (`revisorGeneral_…`) y nunca lee las de otras apps.

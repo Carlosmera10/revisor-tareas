@@ -1,0 +1,28 @@
+name: Prueba de seguridad
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seguridad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo, para buscar secretos también en él
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright y Chrome sin ventana
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Prueba de seguridad
+        run: python3 pruebas/prueba-seguridad.py
